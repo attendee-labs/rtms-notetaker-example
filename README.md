@@ -98,4 +98,4 @@ node index.js
 
 ### 8. Join a meeting and test the application
 
-Join a meeting in Zoom. The RTMS app should automatically start recording. Then navigate to the application running at http://localhost:5000. You should see the meeting transcript.
+Join a meeting in Zoom. The RTMS app should automatically start recording. Then navigate to the application running at http://localhost:5005. You should see the meeting transcript.
