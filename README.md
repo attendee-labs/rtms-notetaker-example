@@ -1,14 +1,12 @@
 # Attendee <> RTMS Example
 
-This shows how to use the Attendee API to implement an AI Notetaker that uses Zoom RTMS. It will transcribe the meeting in real-time. Once the meeting is over, it will show the recording of the meeting.
+This shows how to use the Attendee API to implement an Meeting Notetaker that uses Zoom RTMS. It will transcribe the meeting in real-time. Once the meeting is over, it will show the recording of the meeting.
 
 ## Prerequisites
 
 1. **Ngrok** Since Zoom RTMS needs to send webhooks to your local application, you'll need [ngrok](https://ngrok.com/) to create a secure tunnel to your localhost. Ngrok is free for basic usage. If you are deploying this application on the cloud, then you do not need ngrok.
 
 2. **Node version 22+**: This demo uses Node.js version 22 or higher.
-
-3. **OpenAI API Key**: You need an OpenAI API key to let you ask questions about the meeting transcript.
 
 ## Setup Instructions
 
