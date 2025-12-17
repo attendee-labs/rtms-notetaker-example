@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Live Transcripts (Demo)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; height: 100vh; display: flex; }
+      .sidebar { width: 320px; border-right: 1px solid #ddd; padding: 16px; box-sizing: border-box; overflow: auto; }
+      .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+      .top { border-bottom: 1px solid #ddd; padding: 16px; }
+      .content { padding: 16px; overflow: auto; }
+      .muted { color: #666; font-size: 13px; }
+      .sessions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+      .session { text-align: left; padding: 10px; border: 1px solid #ddd; background: #fff; border-radius: 8px; cursor: pointer; }
+      .session.active { border-color: #2b6cb0; }
+      .sessionId { font-weight: 600; font-size: 13px; word-break: break-all; }
+      .badge { display: inline-block; margin-top: 6px; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eee; }
+      .line { padding: 10px; border: 1px solid #eee; border-radius: 8px; margin-bottom: 8px; background: #fff; }
+      .lineTop { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+      .speaker { font-weight: 600; }
+      .recording { padding: 16px; border-bottom: 1px solid #ddd; display: none; }
+      video { width: 100%; max-width: 900px; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div style="font-weight:700;">Sessions</div>
+      <div class="muted">SSE status: <span id="status">connecting…</span></div>
+
+      <div id="sessions" class="sessions">
+        <div class="muted">Loading…</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="header" class="top" style="display:none;">
+        <div id="sessionTitle" style="font-weight:700;"></div>
+        <div id="sessionMeta" class="muted"></div>
+      </div>
+
+      <div id="recordingWrap" class="recording">
+        <div class="muted"></div>
+        <video id="recording" controls></video>
+      </div>
+
+      <div id="transcript" class="content">
+        <div class="muted">Select a session</div>
+      </div>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
