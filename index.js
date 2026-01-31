@@ -8,8 +8,7 @@ const ATTENDEE_API_AUTH_HEADER = { Authorization: `Token ${ATTENDEE_API_KEY}` };
 
 app.use(express.json());
 
-// -------------------------------------
-// -------------------------------------
+// Listen for Zoom Webhooks
 app.post("/", async (req, res) => {
   const { event, payload } = req.body || {};
 
@@ -20,37 +19,32 @@ app.post("/", async (req, res) => {
       { zoom_rtms: payload },
       { headers: ATTENDEE_API_AUTH_HEADER }
     );
-    console.log("RTMS session created in Attendee", appSession);
+    console.log("Received RTMS started webhook from Zoom. Created RTMS session in Attendee", appSession);
+  }
 
-    // Start polling for transcript updates every second
-    let transcriptPollUpdatedAt = new Date().toISOString();
-    const transcriptInterval = setInterval(async () => {
-      let nextTranscriptPollUpdatedAt = new Date().toISOString();
-      const {data: transcript} = await axios.get(
-        `https://app.attendee.dev/api/v1/app_sessions/${appSession.id}/transcript?updated_after=${transcriptPollUpdatedAt}`,
-        { headers: ATTENDEE_API_AUTH_HEADER }
-      );
-      transcriptPollUpdatedAt = nextTranscriptPollUpdatedAt;
+  res.status(200).send("ok");
+});
 
-      if (transcript.length > 0) {
-        console.log("Transcript from Attendee", transcript);
-      }
-    }, 1000);
+// Listen for Attendee Webhooks
+app.post("/attendee-webhook", async (req, res) => {
+  const body = req.body;
 
-    // Start polling for the media being available every 5 seconds
-    const mediaInterval = setInterval(async () => {
-      try {
-        const {data: media} = await axios.get(
-          `https://app.attendee.dev/api/v1/app_sessions/${appSession.id}/media`,
-          { headers: ATTENDEE_API_AUTH_HEADER }
-        );
-        clearInterval(transcriptInterval);
-        clearInterval(mediaInterval);
-        console.log("Media from Attendee", media.url);
-      } catch (error) {
-        // Media not available yet
-      }
-    }, 5000);
+  const { trigger, data, app_session_id } = body;
+
+  if (trigger === "transcript.update") {
+    console.log("Transcript update from Attendee:", {
+      speaker: data.speaker_name,
+      transcript: data.transcription.transcript,
+    });
+  }
+
+  if (trigger === "bot.state_change" && data.new_state === "ended") {
+    // Make request to Attendee API to get the media URL
+    const {data: media} = await axios.get(
+      `https://app.attendee.dev/api/v1/app_sessions/${app_session_id}/media`,
+      { headers: ATTENDEE_API_AUTH_HEADER }
+    );
+    console.log("Media URL from Attendee:", media.url);
   }
 
   res.status(200).send("ok");
