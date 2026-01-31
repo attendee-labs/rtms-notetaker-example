@@ -22,7 +22,7 @@ app.post("/", async (req, res) => {
     );
     console.log("RTMS session created in Attendee", appSession);
 
-    // Start polling for transcript updates every 2.5 seconds
+    // Start polling for transcript updates every second
     let transcriptPollUpdatedAt = new Date().toISOString();
     const transcriptInterval = setInterval(async () => {
       let nextTranscriptPollUpdatedAt = new Date().toISOString();
@@ -35,7 +35,7 @@ app.post("/", async (req, res) => {
       if (transcript.length > 0) {
         console.log("Transcript from Attendee", transcript);
       }
-    }, 2500);
+    }, 1000);
 
     // Start polling for the media being available every 5 seconds
     const mediaInterval = setInterval(async () => {
